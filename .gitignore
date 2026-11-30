@@ -1,0 +1,12 @@
+node_modules
+.cora/
+dist/
+*.tsbuildinfo
+.next
+.env.local
+*.log
+.chrome-qa
+.edge-qa
+portfolio-*.png
+
+.vercel
