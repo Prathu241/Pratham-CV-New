@@ -148,6 +148,33 @@ main>section{width:min(1280px,calc(100% - 40px));margin:auto;padding:105px 0}.he
 .project-detail-block p{white-space:pre-wrap}
 
 @media (max-width: 600px) {
+  .story-page:has(.story-hero) { padding: 16px 18px 36px; }
+  .story-page:has(.story-hero) .story-nav { padding: 0 12px; font-size: .75rem; }
+  .story-page:has(.story-hero) .story-nav a,
+  .story-page:has(.story-hero) .story-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+  .story-hero { gap: 14px; padding: 26px 0 22px; }
+  .story-index { display: none; }
+  .story-hero h1 {
+    font-size: clamp(2rem, 8vw, 3rem);
+    line-height: 1.05;
+    letter-spacing: -.045em;
+    text-transform: none;
+    overflow-wrap: anywhere;
+    margin: 12px 0;
+  }
+  .story-hero .story-lede { font-size: 1rem; line-height: 1.6; margin: 0; overflow-wrap: anywhere; }
+  .story-page > .story-copy, .story-page > .story-gallery { width: 100%; padding: 24px 0; }
+  .story-copy { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .story-copy > .story-label, .story-gallery-head .story-label { margin: 0; font-size: .75rem; }
+  .story-copy > div p { font-size: 1rem; line-height: 1.65; margin: 0 0 14px; overflow-wrap: anywhere; }
+  .story-copy > div p:last-child { margin-bottom: 0; }
+  .story-images { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+  .story-images img { height: auto; max-height: 55svh; object-fit: contain; }
+  .story-images figcaption { font-size: .6875rem; line-height: 1.4; overflow-wrap: anywhere; }
+  .story-empty { min-height: 0; padding: 20px 12px; margin-top: 16px; text-align: center; }
+}
+
+@media (max-width: 600px) {
   .story-page:has(.project-archive-title) { padding: 16px 18px 36px; }
   .story-page:has(.project-archive-title) .story-nav {
     gap: 12px;
