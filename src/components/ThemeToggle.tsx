@@ -5,8 +5,7 @@ import { useEffect, useState } from "react";
 export function ThemeToggle() {
   const [dark, setDark] = useState(false);
   useEffect(() => {
-    const saved = localStorage.getItem("portfolio-theme");
-    const value = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    const value = localStorage.getItem("portfolio-theme") === "dark";
     setDark(value);
     document.documentElement.dataset.theme = value ? "dark" : "light";
   }, []);
