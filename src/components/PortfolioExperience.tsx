@@ -100,7 +100,8 @@ export function PortfolioExperience({ profile, projects, sections }: { profile: 
         <p>Explore by role</p>
         <div className="role-picker-options">
           {([["ai", "AI engineering", "Models & applied AI"], ["product", "Product engineering", "Software & shipped products"], ["lead", "Technical leadership", "Teams & community"]] as const).map(([key, label, detail]) =>
-            <button key={key} type="button" aria-pressed={lens === key} onClick={() => { setLens(key); closeTo("#lens"); }}>
+            <button key={key} type="button" data-role={key} aria-pressed={lens === key} onClick={() => { setLens(key); closeTo("#lens"); }}>
+              <i className="role-picker-art" aria-hidden="true"/>
               <strong>{label}</strong>
               <span>{detail}</span>
             </button>

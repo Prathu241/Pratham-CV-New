@@ -440,8 +440,52 @@ body:has(.portfolio-index:not([hidden])) { overflow: hidden; }
   border-left-color: var(--lens-accent, var(--acid));
 }
 .role-picker-options button > span { color: var(--muted); font-size: .8125rem; }
+.role-picker-options button {
+  position: relative;
+  overflow: hidden;
+  min-height: 124px;
+  align-content: end;
+  padding-right: 80px;
+  border-left-width: 1px;
+  transition: background .2s, border-color .2s;
+}
+.role-picker-options button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--lens-accent, var(--acid)) 13%, var(--card));
+  border-color: var(--ink);
+}
+.role-picker-options button > strong,
+.role-picker-options button > span { position: relative; z-index: 1; }
+.role-picker-art {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 60px;
+  aspect-ratio: 1;
+  color: var(--ink);
+  opacity: .36;
+  transition: transform .25s, opacity .25s;
+}
+[data-role="ai"] .role-picker-art {
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, currentColor 0 1px, transparent 2px 7px);
+}
+[data-role="product"] .role-picker-art {
+  background: repeating-linear-gradient(0deg, currentColor 0 1px, transparent 1px 12px),
+              repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 12px);
+  border: 1px solid currentColor;
+}
+[data-role="lead"] .role-picker-art {
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 15deg, currentColor 0deg 3deg, transparent 3deg 30deg);
+  mask-image: radial-gradient(circle, transparent 0 20%, #000 22% 100%);
+}
+.role-picker-options button:is(:hover, :focus-visible, [aria-pressed="true"]) .role-picker-art {
+  opacity: .8;
+  transform: rotate(-12deg) scale(1.08);
+}
 @media (max-width: 600px) {
   .role-picker { width: calc(100% - 36px); }
   .role-picker-options { grid-template-columns: 1fr; gap: 6px; }
-  .role-picker-options button { padding: 10px 12px; }
+  .role-picker-options button { min-height: 82px; padding: 12px 76px 12px 12px; align-content: center; }
+  .role-picker-art { width: 48px; top: 16px; }
 }
