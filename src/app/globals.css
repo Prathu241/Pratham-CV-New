@@ -235,6 +235,29 @@ main>section{width:min(1280px,calc(100% - 40px));margin:auto;padding:105px 0}.he
   .floating-nav .theme-toggle, .floating-nav .index-button { min-height: 44px; }
   .floating-nav .theme-toggle { min-width: 44px; }
   .floating-nav .portfolio-index nav a, .index-roles button { min-height: 44px; }
+  .portfolio-index {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px;
+    box-shadow: 0 8px 24px #0003;
+    overscroll-behavior: contain;
+  }
+  .floating-nav .portfolio-index nav[aria-label="Page sections"],
+  .portfolio-index .index-roles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .floating-nav .portfolio-index nav[aria-label="Page sections"] a,
+  .portfolio-index .index-roles button {
+    display: flex;
+    align-items: center;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    overflow-wrap: anywhere;
+  }
+  .portfolio-index .index-roles { border: 0; border-top: 1px solid var(--line); padding: 10px 0 0; }
+  .portfolio-index .index-roles small { grid-column: 1 / -1; padding: 0 0 3px; }
+  .floating-nav .portfolio-index .index-contacts a { display: flex; align-items: center; }
 
   .role-rail { transform: none; padding: 0; overflow-x: auto; }
   .role-track { animation: none; }
