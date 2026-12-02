@@ -237,13 +237,24 @@ main>section{width:min(1280px,calc(100% - 40px));margin:auto;padding:105px 0}.he
   .floating-nav .portfolio-index nav a, .index-roles button { min-height: 44px; }
   .portfolio-index {
     grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-    padding: 12px;
-    box-shadow: 0 8px 24px #0003;
+    gap: 14px;
+    padding: 14px;
+    background: #fbfcf7;
+    color: #171c16;
+    border: 1px solid #c6cdc1;
+    border-top: 3px solid var(--acid);
+    border-radius: 0 0 14px 14px;
+    box-shadow: 0 14px 32px #0004;
     overscroll-behavior: contain;
   }
-  .floating-nav .portfolio-index nav[aria-label="Page sections"],
-  .portfolio-index .index-roles {
+  :root[data-theme="dark"] .portfolio-index {
+    background: #171d18;
+    color: #f5f7f2;
+    border-color: #48554a;
+    border-top-color: var(--acid);
+    box-shadow: 0 16px 36px #000a;
+  }
+  .floating-nav .portfolio-index nav[aria-label="Page sections"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
   }
@@ -252,12 +263,30 @@ main>section{width:min(1280px,calc(100% - 40px));margin:auto;padding:105px 0}.he
     display: flex;
     align-items: center;
     padding: 8px 10px;
-    border: 1px solid var(--line);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: #e9eee4;
     overflow-wrap: anywhere;
   }
+  :root[data-theme="dark"] .floating-nav .portfolio-index nav[aria-label="Page sections"] a,
+  :root[data-theme="dark"] .portfolio-index .index-roles button { background: #263128; }
+  .floating-nav .portfolio-index nav[aria-label="Page sections"] a[href="#work"] {
+    background: #c9ff3d;
+    color: #10130f;
+  }
+  :root[data-theme="dark"] .floating-nav .portfolio-index nav[aria-label="Page sections"] a[href="#work"] { background: #c9ff3d; }
+  .portfolio-index a:focus-visible, .portfolio-index button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+  }
   .portfolio-index .index-roles { border: 0; border-top: 1px solid var(--line); padding: 10px 0 0; }
-  .portfolio-index .index-roles small { grid-column: 1 / -1; padding: 0 0 3px; }
-  .floating-nav .portfolio-index .index-contacts a { display: flex; align-items: center; }
+  .portfolio-index .index-roles small { padding: 0 0 3px; }
+  .floating-nav .portfolio-index .index-contacts a {
+    display: flex;
+    align-items: center;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 
   .role-rail { transform: none; padding: 0; overflow-x: auto; }
   .role-track { animation: none; }
