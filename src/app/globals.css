@@ -59,12 +59,16 @@ main>section{width:min(1280px,calc(100% - 40px));margin:auto;padding:105px 0}.he
 
 /* Admin-controlled section accents. Colour is used for highlights, not body text, so contrast stays safe in both themes. */
 .hero .accent-word{color:var(--hero-accent,var(--coral))}.hero .available i{background:var(--hero-accent,var(--acid))}
-#lens .section-heading>span{color:var(--lens-accent,var(--acid))}.lens-controls button.active,.lens-controls button:hover{background:var(--lens-accent,var(--acid))}.lens-proof b{color:var(--lens-accent,var(--acid))}
-#work .section-heading>span{color:var(--work-accent,var(--acid))}.project-tabs button.active{background:var(--work-accent,var(--acid))}.project-viz>strong{color:var(--work-accent,var(--acid))}
-.mission-section .section-heading>span,.mission-meta{color:var(--experience-accent,var(--coral))}.mission-line:before{background:var(--experience-accent,var(--acid))}.mission-card:hover{box-shadow:8px 8px 0 var(--experience-accent,var(--acid))}.mission-explore{background:var(--experience-accent,var(--acid))}
-.education-section .section-heading>span,.education-sheet small{color:var(--education-accent,var(--coral))}.education-axis i:after{background:var(--education-accent,var(--acid))}.education-sheet:hover{box-shadow:12px 12px 0 var(--education-accent,var(--acid))}
-.recognition-section .section-heading>span,.achievement-top span,.achievement-1 .achievement-top span,.achievement-symbol,.achievement-1 .achievement-symbol{color:var(--recognition-accent,var(--blue))}.achievement:hover{box-shadow:8px 8px 0 var(--recognition-accent,var(--acid))}
-.capability-section .section-heading>span,.capability-group header>span,.capability-2 header>span,.capability-3 header>span{color:var(--capability-accent,var(--acid))}.capability-items span:hover{background:var(--capability-accent,var(--acid))}
+#lens .section-heading>span{color:var(--ink)}.lens-controls button.active,.lens-controls button:hover{background:var(--lens-accent,var(--acid))}.lens-proof b{color:var(--lens-accent,var(--acid))}
+#work .section-heading>span{color:var(--ink)}.project-tabs button.active{background:var(--work-accent,var(--acid))}.project-viz>strong{color:var(--work-accent,var(--acid))}
+.mission-section .section-heading>span,.mission-meta{color:var(--ink)}.mission-line:before{background:var(--experience-accent,var(--acid))}.mission-card:hover{box-shadow:8px 8px 0 var(--experience-accent,var(--acid))}.mission-explore{background:var(--experience-accent,var(--acid))}
+.education-section .section-heading>span,.education-sheet small{color:var(--ink)}.education-axis i:after{background:var(--education-accent,var(--acid))}.education-sheet:hover{box-shadow:12px 12px 0 var(--education-accent,var(--acid))}
+.recognition-section .section-heading>span,.achievement-top span,.achievement-symbol{color:var(--ink)}.achievement:hover{box-shadow:8px 8px 0 var(--recognition-accent,var(--acid))}
+.capability-section .section-heading>span,.capability-1 header>span{color:var(--ink)}.capability-items span:hover{background:var(--capability-accent,var(--acid))}
+.section-heading > span { font-size: .75rem; letter-spacing: .055em; }
+.teardown b, .story-tag, .story-label { color: var(--ink); }
+.capability-2 { background: #444d9d; }
+.capability-2 header p { opacity: 1; }
 .contact em{color:var(--contact-accent,var(--acid))}.contact-cta{background:var(--contact-accent,var(--acid))}
 @media(max-width:900px){.theme-toggle{display:inline-block}.profile-portrait{min-height:360px}.visual-switch{top:10px;right:10px}}
 @media(max-width:760px){.section-color-grid{grid-template-columns:1fr 1fr}}
