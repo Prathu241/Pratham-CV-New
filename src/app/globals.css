@@ -286,7 +286,6 @@ main>section{width:min(1280px,calc(100% - 40px));margin:auto;padding:105px 0}.he
     background: #c9ff3d;
     color: #10130f;
   }
-  :root[data-theme="dark"] .floating-nav .portfolio-index nav[aria-label="Page sections"] a[href="#work"] { background: #c9ff3d; }
   .portfolio-index a:focus-visible, .portfolio-index button:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: -4px;
@@ -345,4 +344,67 @@ main>section{width:min(1280px,calc(100% - 40px));margin:auto;padding:105px 0}.he
   .contact h2 { font-size: clamp(2.625rem, 12vw, 4rem); }
   .portfolio-shell main > .contact { padding: 44px 18px 24px !important; }
   .contact footer { margin-top: 32px; }
+}
+.floating-nav .portfolio-index:not([hidden]) {
+  --menu-height: calc(100dvh - 70px);
+  position: absolute;
+  top: 100%;
+  right: 50%;
+  transform: translateX(50%);
+  width: 100vw;
+  height: var(--menu-height);
+  max-height: none;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 240px);
+  align-content: start;
+  column-gap: clamp(24px, 6vw, 80px);
+  row-gap: 24px;
+  padding: clamp(24px, 5vw, 60px) max(20px, calc((100vw - 1160px) / 2)) calc(32px + env(safe-area-inset-bottom));
+  background: #10130f;
+  color: #f5f7f2;
+  border: 0;
+  border-top: 3px solid #c9ff3d;
+  border-radius: 0;
+  box-shadow: none;
+  overscroll-behavior: contain;
+}
+body:has(.portfolio-index:not([hidden])) { overflow: hidden; }
+.portfolio-shell:has(.portfolio-index:not([hidden])) main { visibility: hidden; }
+.floating-nav .portfolio-index nav[aria-label="Page sections"] { grid-template-columns: minmax(0, 1fr); }
+.floating-nav .portfolio-index nav[aria-label="Page sections"] a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 5px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #f5f7f2;
+  font-size: clamp(2rem, 5vw, 4.25rem);
+  line-height: 1.06;
+  letter-spacing: -.045em;
+}
+.floating-nav .portfolio-index nav[aria-label="Page sections"] a[href="#work"],
+.floating-nav .portfolio-index nav[aria-label="Page sections"] a:hover,
+.floating-nav .portfolio-index nav[aria-label="Page sections"] a:focus-visible {
+  background: transparent;
+  color: #c9ff3d;
+}
+.portfolio-index .index-roles { border: 0; padding: 0; }
+.portfolio-index .index-roles small { color: #bac4b6; }
+.floating-nav .portfolio-index .index-roles button {
+  min-height: 44px;
+  color: #f5f7f2;
+  background: #263128;
+  border: 0;
+  border-radius: 4px;
+}
+.floating-nav .portfolio-index .index-contacts { border-top-color: #4a564a; }
+.floating-nav .portfolio-index .index-contacts a { min-height: 44px; display: flex; align-items: center; }
+@media (max-width: 600px) {
+  .floating-nav .portfolio-index:not([hidden]) {
+    --menu-height: calc(100dvh - 66px);
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 18px;
+  }
+  .floating-nav .portfolio-index nav[aria-label="Page sections"] a { font-size: clamp(1.875rem, 8vw, 2.75rem); }
 }

@@ -71,7 +71,7 @@ export function PortfolioExperience({ profile, projects, sections }: { profile: 
         <div className="nav-links"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
         <ThemeToggle/>
         <button id="portfolio-index-toggle" className="index-button" aria-expanded={menu} aria-controls="portfolio-index" onClick={() => setMenu(open => !open)}>
-          Index <span aria-hidden="true">{menu ? "−" : "+"}</span>
+          {menu ? "Close" : "Index"} <span aria-hidden="true">{menu ? "×" : "+"}</span>
         </button>
       </nav>
       <div className="portfolio-index" id="portfolio-index" hidden={!menu}>
