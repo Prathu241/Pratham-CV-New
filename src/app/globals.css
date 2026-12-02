@@ -412,3 +412,36 @@ body:has(.portfolio-index:not([hidden])) { overflow: hidden; }
   }
   .floating-nav .portfolio-index nav[aria-label="Page sections"] a { font-size: clamp(1.875rem, 8vw, 2.75rem); }
 }
+.role-picker {
+  width: min(1280px, calc(100% - 40px));
+  margin: 0 auto;
+  padding-block: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.role-picker > p {
+  margin: 0 0 12px;
+  font: 700 .75rem monospace;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.role-picker-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.role-picker-options button {
+  display: grid;
+  gap: 5px;
+  padding: 14px 16px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line);
+  text-align: left;
+}
+.role-picker-options button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  border-color: var(--ink);
+  border-left-color: var(--lens-accent, var(--acid));
+}
+.role-picker-options button > span { color: var(--muted); font-size: .8125rem; }
+@media (max-width: 600px) {
+  .role-picker { width: calc(100% - 36px); }
+  .role-picker-options { grid-template-columns: 1fr; gap: 6px; }
+  .role-picker-options button { padding: 10px 12px; }
+}
